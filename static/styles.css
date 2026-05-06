@@ -1,0 +1,454 @@
+/* ============================================
+   TODO APP - SOFT PASTEL MATERIAL DESIGN
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap');
+
+/* CSS VARIABLES */
+:root {
+    --pink:       #f9a8d4;
+    --pink-deep:  #ec4899;
+    --lavender:   #c4b5fd;
+    --sky:        #7dd3fc;
+    --mint:       #6ee7b7;
+    --peach:      #fdba74;
+    --rose:       #fda4af;
+    --bg:         #fdf4ff;
+    --surface:    #ffffff;
+    --surface-2:  #fef3f8;
+    --text:       #3b1f4a;
+    --text-muted: #9d7bb0;
+    --border:     #f0d9f8;
+    --shadow-sm:  0 2px 8px rgba(168, 85, 247, 0.08);
+    --shadow-md:  0 4px 20px rgba(168, 85, 247, 0.12);
+    --shadow-lg:  0 8px 32px rgba(168, 85, 247, 0.18);
+    --radius-sm:  8px;
+    --radius-md:  16px;
+    --radius-lg:  24px;
+    --radius-xl:  32px;
+}
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    font-family: "Nunito", sans-serif;
+}
+
+/* BODY */
+body {
+    min-height: 100vh;
+    background-color: var(--bg);
+    background-image:
+        radial-gradient(circle at 15% 10%, rgba(249,168,212,0.25) 0%, transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(196,181,253,0.2) 0%, transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(125,211,252,0.15) 0%, transparent 40%);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2.5rem 1rem 4rem;
+    overflow-x: hidden;
+}
+
+/* DECORATIVE BLOBS */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(60px);
+    opacity: 0.35;
+}
+
+body::before {
+    width: 320px;
+    height: 320px;
+    background: var(--pink);
+    top: -80px;
+    left: -80px;
+}
+
+body::after {
+    width: 260px;
+    height: 260px;
+    background: var(--lavender);
+    bottom: -60px;
+    right: -60px;
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+.header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    z-index: 1;
+}
+
+.title {
+    font-family: "Quicksand", sans-serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.5px;
+    position: relative;
+    display: inline-block;
+}
+
+.title::after {
+    content: "";
+    display: block;
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--pink), var(--lavender), var(--sky));
+    margin-top: 6px;
+    animation: shimmer 3s infinite;
+    background-size: 200% auto;
+}
+
+@keyframes shimmer {
+    0%   { background-position: 0% center; }
+    100% { background-position: 200% center; }
+}
+
+/* ============================================
+   ADD TASK SECTION
+   ============================================ */
+.add-section {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    width: 100%;
+    max-width: 500px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    z-index: 1;
+    border: 1.5px solid var(--border);
+    transition: box-shadow 0.3s ease;
+}
+
+.add-section:hover {
+    box-shadow: var(--shadow-lg);
+}
+
+.add-section form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* LABELS */
+.add-section label,
+.update-form label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+/* INPUTS */
+.add-section input[type="text"],
+.add-section textarea,
+.update-form input[type="text"],
+.update-form textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 0.95rem;
+    font-family: "Nunito", sans-serif;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.add-section input:focus,
+.add-section textarea:focus,
+.update-form input:focus,
+.update-form textarea:focus {
+    border-color: var(--pink-deep);
+    box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.12);
+    background: #fff;
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.65rem 1.3rem;
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.82rem;
+    font-family: "Nunito", sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.3);
+    opacity: 0;
+    transition: opacity 0.2s;
+    border-radius: inherit;
+}
+
+.btn:hover::after {
+    opacity: 1;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+/* Add Button */
+.add-btn {
+    background: linear-gradient(135deg, #f9a8d4, #ec4899);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(236, 72, 153, 0.3);
+}
+
+/* Edit Button */
+.edit-btn {
+    background: linear-gradient(135deg, #a5f3fc, #38bdf8);
+    color: #0c4a6e;
+    box-shadow: 0 4px 12px rgba(56,189,248,0.25);
+}
+
+/* Delete Button */
+.delete-btn {
+    background: linear-gradient(135deg, #fca5a5, #f87171);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(248,113,113,0.25);
+}
+
+/* Update Button */
+.update-btn {
+    background: linear-gradient(135deg, #bbf7d0, #4ade80);
+    color: #14532d;
+    box-shadow: 0 4px 12px rgba(74,222,128,0.25);
+}
+
+/* Back Button */
+.back-btn {
+    background: var(--surface-2);
+    color: var(--text-muted);
+    border: 1.5px solid var(--border);
+    box-shadow: none;
+    margin-bottom: 1.2rem;
+}
+
+.back-btn:hover {
+    background: var(--border);
+    color: var(--text);
+}
+
+/* Confirm Delete */
+.confirm-delete {
+    background: linear-gradient(135deg, #fca5a5, #ef4444);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(239,68,68,0.3);
+}
+
+/* Cancel Delete */
+.cancel-delete {
+    background: var(--surface-2);
+    color: var(--text-muted);
+    border: 1.5px solid var(--border);
+}
+
+.cancel-delete:hover {
+    background: var(--border);
+    color: var(--text);
+}
+
+/* ============================================
+   TASK LIST
+   ============================================ */
+.task-container {
+    display: grid;
+    gap: 1rem;
+    width: 100%;
+    max-width: 600px;
+    z-index: 1;
+}
+
+.task-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.1rem 1.5rem;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.25s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Colorful left accent bar */
+.task-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 5px;
+    border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+    background: linear-gradient(180deg, var(--pink), var(--lavender));
+}
+
+/* Alternate card accent colors */
+.task-card:nth-child(2n)::before {
+    background: linear-gradient(180deg, var(--sky), var(--mint));
+}
+
+.task-card:nth-child(3n)::before {
+    background: linear-gradient(180deg, var(--peach), var(--rose));
+}
+
+.task-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--pink);
+}
+
+.task-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+    padding-left: 0.5rem;
+}
+
+.task-buttons {
+    display: flex;
+    gap: 0.5rem;
+    flex-shrink: 0;
+}
+
+/* EMPTY STATE */
+.no-task {
+    color: var(--text-muted);
+    text-align: center;
+    font-weight: 500;
+    font-size: 1rem;
+    margin-top: 2rem;
+    padding: 2rem;
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    border: 1.5px dashed var(--border);
+    width: 100%;
+}
+
+/* ============================================
+   UPDATE PAGE
+   ============================================ */
+.update-section {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    width: 100%;
+    max-width: 500px;
+    padding: 2rem;
+    margin-top: 1rem;
+    z-index: 1;
+    border: 1.5px solid var(--border);
+}
+
+.update-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* ============================================
+   DELETE PAGE
+   ============================================ */
+.delete-section {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    width: 100%;
+    max-width: 480px;
+    padding: 2.5rem 2rem;
+    margin-top: 1rem;
+    text-align: center;
+    z-index: 1;
+    border: 1.5px solid #fecdd3;
+}
+
+.delete-message {
+    color: var(--text);
+    margin-bottom: 2rem;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    font-weight: 500;
+}
+
+.delete-task {
+    color: #ef4444;
+    font-weight: 700;
+}
+
+.delete-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+/* ============================================
+   SCROLLBAR
+   ============================================ */
+::-webkit-scrollbar {
+    width: 7px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--pink);
+    border-radius: 10px;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 600px) {
+    .title {
+        font-size: 1.8rem;
+    }
+
+    .task-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8rem;
+    }
+
+    .task-buttons {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
